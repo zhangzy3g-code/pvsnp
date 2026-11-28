@@ -31,12 +31,12 @@ jobs:
             key=$(basename "$f" .lean)
             start=$(date +%s)
             if lake env lean "$f" > "pv-$key.log" 2>&1; then
-              echo "S3V_PASS $key WALL_SECONDS=$(( $(date +%s) - start ))"
+              echo "S4V_PASS $key WALL_SECONDS=$(( $(date +%s) - start ))"
             else
-              echo "S3V_FAIL $key WALL_SECONDS=$(( $(date +%s) - start ))"
+              echo "S4V_FAIL $key WALL_SECONDS=$(( $(date +%s) - start ))"
             fi
             echo "----- BEGIN LOG $key -----"
             cat "pv-$key.log"
             echo "----- END LOG $key -----"
           done
-          echo "S3V_ALL_DONE"
+          echo "S4V_ALL_DONE"
